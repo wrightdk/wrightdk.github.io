@@ -16,7 +16,7 @@
     <li class="item">
       <div class="item-head">
         <a class="item-title" href="{{ .RelPermalink }}">{{ .Title }} →</a>
-        <span class="meta">{{ .Date.Format "2006" }}{{ with .Params.status }} · {{ . }}{{ end }}</span>
+        <span class="meta">{{ .Date.Format "2006" }}{{ with .Params.status }} · <span class="status">{{ . }}</span>{{ end }}</span>
       </div>
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
     </li>

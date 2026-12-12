@@ -1,46 +1,49 @@
 :root {
   color-scheme: dark;
-  --bg: #0D121B;
-  --text: #9AA6B8;
-  --bright: #EEF2F7;
-  --muted: #6F7B8E;
-  --rule: #1F2836;
-  --link: #C9D2DE;
-  --link-hover: #FFFFFF;
-  --link-line: #4A5568;
-  --code-bg: #121925;
-  --c0: #EEF2F7; --c1: #C9D2DE; --c2: #9AA6B8; --c3: #6F7B8E;
-  --f0: #2A3546; --f1: #222C3B; --f2: #1B2432; --f3: #161E2A; --f4: #121925;
+  --bg: #13111C;
+  --text: #B8B3C7;
+  --bright: #F0EEF6;
+  --muted: #8A84A0;
+  --rule: #2A2639;
+  --link: #A78BFA;
+  --link-hover: #F0EEF6;
+  --link-line: #5E4E92;
+  --accent: #34D399;
+  --code-bg: #1B1827;
+  --c0: #F0EEF6; --c1: #C9BFF5; --c2: #A78BFA; --c3: #6F5BB0;
+  --f0: #2C2640; --f1: #252036; --f2: #1F1B2D; --f3: #1A1725; --f4: #161420;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     color-scheme: light;
-  --bg: #ECEBE7;
-  --text: #2A2A2A;
-  --bright: #0B0B0B;
-  --muted: #66655F;
-  --rule: #D3D1CB;
-  --link: #1A1A1A;
-  --link-hover: #000000;
-  --link-line: #A3A19A;
-  --code-bg: #E3E2DD;
-  --c0: #0B0B0B; --c1: #262626; --c2: #474747; --c3: #6E6E6E;
-  --f0: #D3D1CB; --f1: #D9D8D3; --f2: #DFDED9; --f3: #E3E2DE; --f4: #E8E7E3;
+  --bg: #F0EEF6;
+  --text: #2D2A3A;
+  --bright: #13111C;
+  --muted: #615C73;
+  --rule: #DCD8E6;
+  --link: #6B46C1;
+  --link-hover: #13111C;
+  --link-line: #B9A8F0;
+  --accent: #047857;
+  --code-bg: #E6E2EF;
+  --c0: #13111C; --c1: #3B2F6B; --c2: #5B45A8; --c3: #8A79C9;
+  --f0: #D8D3E6; --f1: #DEDAEA; --f2: #E3E0ED; --f3: #E8E5F0; --f4: #ECEAF3;
   }
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #ECEBE7;
-  --text: #2A2A2A;
-  --bright: #0B0B0B;
-  --muted: #66655F;
-  --rule: #D3D1CB;
-  --link: #1A1A1A;
-  --link-hover: #000000;
-  --link-line: #A3A19A;
-  --code-bg: #E3E2DD;
-  --c0: #0B0B0B; --c1: #262626; --c2: #474747; --c3: #6E6E6E;
-  --f0: #D3D1CB; --f1: #D9D8D3; --f2: #DFDED9; --f3: #E3E2DE; --f4: #E8E7E3;
+  --bg: #F0EEF6;
+  --text: #2D2A3A;
+  --bright: #13111C;
+  --muted: #615C73;
+  --rule: #DCD8E6;
+  --link: #6B46C1;
+  --link-hover: #13111C;
+  --link-line: #B9A8F0;
+  --accent: #047857;
+  --code-bg: #E6E2EF;
+  --c0: #13111C; --c1: #3B2F6B; --c2: #5B45A8; --c3: #8A79C9;
+  --f0: #D8D3E6; --f1: #DEDAEA; --f2: #E3E0ED; --f3: #E8E5F0; --f4: #ECEAF3;
 }
 
 * { box-sizing: border-box; }
@@ -124,6 +127,8 @@ h2 {
   gap: 6px 16px;
 }
 .item-title { font-size: 22px; font-weight: 600; color: var(--bright); }
+.status { color: var(--accent); }
+::selection { background: var(--link); color: var(--bg); }
 .meta { font-size: 12px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
 .item p { margin: 10px 0 0; font-size: 17px; }
 

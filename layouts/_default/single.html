@@ -3,7 +3,7 @@
   <a class="back" href="{{ "/" | relURL }}">← {{ site.Params.name }}</a>
   <h1 class="page-title">{{ .Title }}</h1>
   <div class="page-meta meta">
-    {{ if eq .Section "writing" }}{{ .Date.Format "2 January 2006" }}{{ else }}{{ .Date.Format "2006" }}{{ with .Params.status }} · {{ . }}{{ end }}{{ end }}
+    {{ if eq .Section "writing" }}{{ .Date.Format "2 January 2006" }}{{ else }}{{ .Date.Format "2006" }}{{ with .Params.status }} · <span class="status">{{ . }}</span>{{ end }}{{ end }}
   </div>
   {{ with .Params.link }}<a class="button" href="{{ . }}">Open the project →</a>{{ end }}
   <article class="content">
