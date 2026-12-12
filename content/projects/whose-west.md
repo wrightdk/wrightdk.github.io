@@ -5,13 +5,15 @@ status: Complete
 description: Do “Westernised” open-weight models answer like Britons or like Americans?
 draft: false
 ---
-Several labs now release versions of Alibaba’s Qwen which have been “Westernised” or “realigned” to strip out Chinese state-aligned behaviour. This is a laudable aim, and particularly interesting for those of us from Western countries chasing sovereign AI capabilities.
+Several labs now release versions of Alibaba’s Qwen which have been “Westernised” or “realigned” to strip out Chinese state-aligned behaviour. This is a laudable aim, and particularly interesting for those of us from Western countries chasing sovereign AI capabilities. 
 
-But targeting “Western” attitudes raises an important question: whose West are we talking about? After all, the British and American publics famously have some differences of opinion, despite sharing a great deal. One can imagine times where you’d like a model that is Anglicised rather than Westernised.
+But targeting “Western” attitudes raises an important question: whose West are we talking about? One can imagine times where you’d prefer a model that is Anglicised rather than Westernised.
+
+To take a small example, you might design a product where it's useful to select for British social attitudes. The British and American publics famously have some differences of opinion, despite sharing a great deal. 
 
 ![](/images/whose-west-g1-britain-vs-us.svg)
 
-Out of curiosity, I used Opus 5.5 and Neon to design a study. Drawing on surveys of American and British public opinion, I built a set of questions where the two countries disagreed and an approach to testing models’ responses. This let me score them on a scale between `-1` (the American public) and `+1` (the British public).
+Out of curiosity, I used Opus 5.5 and Neon to study how close realigned models sit to Britain or America. Drawing on surveys of American and British public opinion, I built a set of questions where the two countries disagreed and an approach to testing models’ responses. This let me score them on a scale between `-1` (the American public) and `+1` (the British public).
 
 The two families of models included:
 
