@@ -36,6 +36,10 @@ The "Writing" section only appears on the homepage once there's at least one pos
 
 You can do all of this in the browser: on GitHub, open the folder, click **Add file → Create new file**, paste, and commit.
 
+## Writing in the browser (Pages CMS)
+
+Go to https://app.pagescms.org, sign in with GitHub and open this repo. Writing and Projects show up as two lists; images you upload are saved to `static/images`. Saving commits to GitHub and the site rebuilds in about a minute. The setup lives in `.pages.yml`.
+
 ## Changing your name or links
 
 Edit `hugo.toml`. Leave a link as `""` to hide it.

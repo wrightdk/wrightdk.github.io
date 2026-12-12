@@ -1,0 +1,63 @@
+# Pages CMS (https://app.pagescms.org) editor setup for this site.
+# Images you upload go to static/images and appear on the site at /images/...
+
+media:
+  input: static/images
+  output: /images
+
+content:
+  - name: writing
+    label: Writing
+    type: collection
+    path: content/writing
+    filename: '{primary}.md'
+    exclude: [_index.md]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: description
+        label: One line for the homepage
+        type: text
+      - name: draft
+        label: Draft (hidden from the live site)
+        type: boolean
+      - name: body
+        label: Post
+        type: rich-text
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    filename: '{primary}.md'
+    exclude: [_index.md]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: status
+        label: Status (e.g. In progress)
+        type: string
+      - name: description
+        label: One or two sentences for the homepage
+        type: text
+      - name: link
+        label: Link to the project (optional)
+        type: string
+      - name: draft
+        label: Draft (hidden from the live site)
+        type: boolean
+      - name: body
+        label: Project page
+        type: rich-text
