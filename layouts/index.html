@@ -1,0 +1,43 @@
+{{ define "main" }}
+{{ partial "hero.html" . }}
+<main class="wrap">
+  <h1>{{ site.Params.name }}</h1>
+  <div class="links">
+    {{ with site.Params.github }}<a href="{{ . }}">github</a>{{ end }}
+    {{ with site.Params.x }}<a href="{{ . }}">x</a>{{ end }}
+    {{ with site.Params.email }}<a href="mailto:{{ . }}">email</a>{{ end }}
+  </div>
+
+  {{ $projects := where site.RegularPages "Section" "projects" }}
+  {{ with $projects }}
+  <h2>Projects</h2>
+  <ul class="list">
+    {{ range .ByDate.Reverse }}
+    <li class="item">
+      <div class="item-head">
+        <a class="item-title" href="{{ .RelPermalink }}">{{ .Title }} →</a>
+        <span class="meta">{{ .Date.Format "2006" }}{{ with .Params.status }} · {{ . }}{{ end }}</span>
+      </div>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}
+
+  {{ $writing := where site.RegularPages "Section" "writing" }}
+  {{ with $writing }}
+  <h2>Writing</h2>
+  <ul class="list">
+    {{ range .ByDate.Reverse }}
+    <li class="item">
+      <div class="item-head">
+        <a class="item-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="meta">{{ .Date.Format "2 Jan 2006" }}</span>
+      </div>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}
+</main>
+{{ end }}

@@ -1,0 +1,19 @@
+baseURL = "https://wrightdk.github.io/"
+locale = "en-GB"
+title = "Dan Wright"
+
+# Hugo makes these page types we don't use
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  # Your name as it appears at the top of the homepage
+  name = "Dan Wright"
+  description = "Projects and writing by Dan Wright."
+
+  # Links under your name. Leave one as "" to hide it.
+  github = "https://github.com/wrightdk"
+  x = ""
+  email = ""
+
+[markup.goldmark.renderer]
+  unsafe = true
