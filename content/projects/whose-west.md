@@ -1,5 +1,5 @@
 ---
-title: "Westernising Qwen: British, American, something else?"
+title: Testing "Westernised" Qwen against the American and British publics
 date: 2026-12-01
 status: Complete
 description: Do “Westernised” open-weight models answer like Britons or like Americans?
