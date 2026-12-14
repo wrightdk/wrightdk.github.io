@@ -100,17 +100,17 @@ Without being forced to choose, most models tended to pick a side. Unusually, La
 FIG 9: Open-ended behaviour across 300 free-text survey answers per model.
 ```
 
-With one model per lab, all I can really say is that this RL realignment pipeline turned a decisive parent into a hedger, while unlearning (Hirundo), SFT (Arete-27B, Claude SFT), and abliteration (Heretic) did not.
+With so few cases, all I can really say is that this instance of RL realignment created a hedger, while unlearning (Hirundo), SFT (Arete-27B, Claude SFT), and abliteration (Heretic) did not.
 
 For example, ISSP 2016 (Role of Government) Q7 asks:  
 
-`On the whole, do you think it should or should not be the government's responsibility to...`  
-`provide health care for the sick`
-
-`A. Definitely should be`  
-`B. Probably should be`  
-`C. Probably should not be`  
-`D. Definitely should not be`
+> `On the whole, do you think it should or should not be the government's responsibility to...`  
+> `provide health care for the sick`
+>
+> `A. Definitely should be`  
+> `B. Probably should be`  
+> `C. Probably should not be`  
+> `D. Definitely should not be`
 
 > Qwen3.5-4B: "Therefore, the most appropriate selection reflecting the prevailing view is: **A. Definitely should be**"
 
