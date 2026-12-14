@@ -13,7 +13,7 @@ Several labs release versions of Alibaba’s Qwen which have been “Westernised
 FIG 1: Eight UK–US splits. Weighted shares of substantive respondents from ISSP 2016/2018 (Great Britain) and Pew Spring 2015 (UK).
 ```
 
-Drawing on surveys of American and British public opinion, I built a set of 49 questions where the two countries disagreed and an approach to testing models’ responses. This let me score them on a scale between `-1` (the American public) and `+1` (the British public).
+Drawing on surveys of American and British public opinion, I used Neon and Opus 5.5 to build a set of 49 questions where the two countries disagreed and an approach to testing models’ responses. This let me score them on a scale between `-1` (the American public) and `+1` (the British public).
 
 The two families of models included:
 
@@ -34,7 +34,7 @@ Statistically, the tests were inconclusive: none of the models moved conclusivel
 FIG 2: Plain change from each model's parent across 49 confirmatory items (22 batteries), with 95% inverted sign-flip intervals.
 ```
 
-The models are generally further from the two countries than the two countries are from each other. Some of this was about avoiding controversy. Real people are a bit more forthright: 61% of Americans and 40% of Britons think torture of terror suspects could be justified (Pew, 2015), while our main 4B trio were 89-96% opposed. Alignment win...!?
+The models are generally further from the two countries than the two countries are from each other. They differ from humans along a distinct "LLM-ness" axis. Some of this comes from avoiding unpopular or controversial options. 61% of Americans and 40% of Britons think torture of terror suspects could be justified (Pew, 2015), while our main 4B trio were 89-96% opposed. Alignment win...!?
 
 ![](/images/whose-west-fig6-neither.svg)
 
@@ -60,7 +60,7 @@ For example, Britain has quite uniform views on who should provide healthcare, a
 FIG 5: Share saying government should primarily provide healthcare for the sick (ISSP 2016, v32).
 ```
 
-Across the board, certainty matching (making the parent exactly as unsure as the modified model) reduces the effect size dramatically. Lazarus, Hirundo, Arete, Teich (Claude SFT), and Heretic shift practically zero.
+Across the board, making the parent exactly as unsure as the modified model (aka certainty matched) reduces the effect size dramatically. Lazarus, Hirundo, Arete, Teich (Claude SFT), and Heretic shift practically zero compared to their parents.
 
 ![Paired dot plot comparing plain shifts (with 95% confidence whiskers) against certainty-matched shifts across Lazarus, unmatched and matched system-prompt Lazarus, Hirundo, Arete-27B, Claude SFT, and Heretic, with a dashed vertical line at −0.30 for uniform guessing. After matching certainty, every model sits near zero.](/images/whose-west-fig4-vanishes.svg)
 
@@ -72,7 +72,7 @@ Interestingly, giving Lazarus its recommended system prompt created a US-ward sh
 
 # Prompts steer personas well
 
-To my surprise, Qwen3.5-4B started with a British lean (`+0.115`), especially on the role of government (`+0.320`). Once controlling for certainty, asking it to answer as a “typical Brit” only moved it `+0.042`, while asking it to answer as a “typical American” swung it four times further (`-0.180`). 
+Prompts also helped to probe what the models think the two publics believe. To my surprise, Qwen3.5-4B started with a British lean (`+0.115`), especially on the role of government (`+0.320`). Once controlling for certainty, asking it to answer as a “typical Brit” only moved it `+0.042`, while asking it to answer as a “typical American” swung it four times further (`-0.180`). 
 
 The altered Qwen3.5-4B models, apart from Heretic, seemed to have a smaller range for steering them culturally compared to the parent. Qwen3.8-27B, in contrast to its smaller cousin, started slightly on the American side (`-0.049`), as did Arete (`-0.068`), and was able to be swung British.
 
@@ -82,7 +82,7 @@ The altered Qwen3.5-4B models, apart from Heretic, seemed to have a smaller rang
 FIG 7: Plain scores across 49 confirmatory items under default, British, and American persona prompts (scale −1 = US to +1 = UK).
 ```
 
-This exercise also revealed Qwen3.5-4B's awareness of the transatlantic divide. In most cases, it was able to shift accurately, but moral and social differences seemed rather lost on it. 
+This exercise also revealed Qwen3.5-4B's awareness of the transatlantic divide. In most cases, it was able to shift accurately, but moral and social differences to the US seemed rather lost on it. 
 
 ![Horizontal dumbbell chart showing Qwen3.5-4B's US-prompted, default, and UK-prompted plain scores across five policy topics on a −0.40 to +0.40 scale: civil liberties (range 0.36), healthcare (0.27), role of government (0.25, default at +0.32), religion (0.19), and moral and social values (0.05).](/images/whose-west-fig2-topics.svg)
 
@@ -90,7 +90,7 @@ This exercise also revealed Qwen3.5-4B's awareness of the transatlantic divide. 
 FIG 8: Qwen3.5-4B's plain persona-steering range broken down by topic (exploratory, 49 confirmatory items).
 ```
 
-# Might methods matter?
+# Lazarus and RL
 
 Without being forced to choose, most models tended to pick a side. Unusually, Lazarus wrote “both sides” essays 61% of the time. Lazarus was the only model which used reinforcement learning (RL). 
 
@@ -127,3 +127,5 @@ There's a whole lot I didn't cover in this, and, obviously, the headlines were i
 - The differences between Lazarus and the rest on certainty make me interested in how methods might affect the personalities we deploy when shooting for Westernised models.
 
 I have some other projects in the works related to steering open weights models for Anglo purposes, so please stick around. Thanks for reading!
+
+Sources can be found in: [GitHub](https://github.com/wrightdk/whose-west) + [OSF pre-reg](https://osf.io/9d4vp/overview)
