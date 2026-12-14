@@ -1,5 +1,5 @@
 ---
-title: "Western Qwen: British or American?"
+title: "Western Qwen: British, American, or a secret third thing?"
 date: 2026-12-01
 status: Complete
 description: Do “Westernised” open-weight models answer like Britons or like Americans?
