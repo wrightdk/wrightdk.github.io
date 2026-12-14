@@ -15,7 +15,7 @@
     {{ range .ByDate.Reverse }}
     <li class="item">
       <div class="item-head">
-        <a class="item-title" href="{{ .RelPermalink }}">{{ .Title }} →</a>
+        {{ if and .Params.link (not .Content) }}<a class="item-title" href="{{ .Params.link }}">{{ .Title }} ↗</a>{{ else }}<a class="item-title" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
         <span class="meta">{{ .Date.Format "2006" }}</span>
       </div>
       {{ with .Description }}<p>{{ . }}</p>{{ end }}

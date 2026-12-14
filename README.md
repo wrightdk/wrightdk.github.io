@@ -32,6 +32,8 @@ description: "One line for the homepage."
 Text of the post.
 ```
 
+**A project that lives somewhere else** (its own site or repo): give it a `link`, leave the text below the front matter empty, and add `build:` / `  render: never` to the front matter. Its homepage entry then goes straight to the link (shown with ↗) and no page is made for it. See `content/projects/repertory.md`.
+
 The "Writing" section only appears on the homepage once there's at least one post in it. Add `draft: true` to the top of a file to keep it off the live site.
 
 You can do all of this in the browser: on GitHub, open the folder, click **Add file → Create new file**, paste, and commit.
