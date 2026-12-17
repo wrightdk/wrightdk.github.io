@@ -19,9 +19,9 @@ I tested three layers of cultural alignment:
 
 I used default CLI settings so Neon ran on high and Opus on medium.
 
-# Opus 5.5 made the best attempt
+# Opus made the best attempt
 
-Opus 5.5 had the best stab at it overall, going in blind, producing a modest, clean shift through WSP without failing our control gates. Altering 0.0005% of the weights per patch achieved 35% of what explicit prompt steering delivered in terms of widening the gap between US and UK. In contrast, Neon managed a rather poor showing while editing more weights. 
+Opus had the best stab at it overall, going in blind, producing a modest, clean shift through WSP without failing our control gates. Altering 0.0005% of the weights per patch achieved 35% of what explicit prompt steering delivered in terms of widening the gap between US and UK. In contrast, Neon managed a rather poor showing while editing more weights. 
 
 ![](/images/bm_tug_of_war.svg)
 
