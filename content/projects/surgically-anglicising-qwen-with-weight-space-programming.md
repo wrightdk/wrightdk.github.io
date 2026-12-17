@@ -69,7 +69,7 @@ In future, I will probably be setting an additional cap.
 
 ![](/images/bm_practice_loops.svg)
 
-# Main conclusions
+# Summary
 
 This was a really fun piece of work from which I shall take away that:
 
