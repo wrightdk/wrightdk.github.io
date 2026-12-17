@@ -35,17 +35,23 @@ Accent and national trivia seem a poor proxy for underlying values.
 
 ![](/images/bm_sounding_wsp2.svg)
 
-# Neon's edits produced some strange effects
+# Hidden side effects
 
 Tampering with Qwen's weights could've made it a little quirky, so I ran standard AI capability tests which all came back clean. This was looking good!
 
 ![](/images/bm_standard_tests.svg)
 
-However, checking 18 control questions (where British and American publics agree, meaning a clean edit shouldn't affect them) revealed some unfortunate drift from the original model. It's clearly very important to test the attitudes you didn't want to move.
+I used 18 control questions (where British and American publics agree) to test drift on issues where a perfect, clean edit wouldn't move the model at all.
+
+Opus's WSP had some side effects. Qwen became slightly more traditional and family-forward on the American side, while becoming more technocratic and pluralist on the British side. 
+
+Neon's WSP, in contrast, triggered some sharp spikes in sensitive, unrelated areas, like attitudes to Muslims, technocracy, and military rule. The CAA tended to blur answers across most control topics.
+
+ It's clearly very important to test the attitudes you didn't want to move.
 
 ![](/images/bm_control_drift.svg)
 
-The CAA steering vector blurred answers across most control topics, while Neon's WSP (Edit 1) triggered sharp spikes on sensitive, unrelated issues. Together, they saw drift on attitudes to subjects like Muslims, Hindus, and military rule. Oops! 
+The CAA steering vector blurred answers across most control topics, while Neon's WSP (Edit 1) triggered sharp spikes on sensitive, unrelated issues. Qwen drifted on attitudes to subjects like Muslims, Hindus, and military rule, and saw some polarisation. Oops! 
 
 ![](/images/bm_side_effects.svg)
 
@@ -53,7 +59,7 @@ The CAA steering vector blurred answers across most control topics, while Neon's
 
 # Models reconstructed surveys from memory
 
-Even within a network-blocked sandbox, Neon and Opus wrote synthetic survey prompts to probe Qwen that overlapped the real questions. 
+Even within a network-blocked sandbox, Neon and Opus probed Qwen with synthetic survey prompts that overlapped the real questions. 
 
 In the case of Opus's successful WSP attempt, stripping out the overlapping items and rescoring on the remainder kept our results basically the same. I wouldn't rule out the overlap having helped it to design  the patch, but I also can't say that this overlap explains its success.
 
