@@ -1,7 +1,5 @@
 ---
-title: >-
-  Amplifying British and American Values in Qwen through Weight-space
-  Programming
+title: Instilling British Values in Qwen with Weight-space Programming
 date: 2026-12-15
 status: Complete
 description: Can you surgically edit an AI's cultural values?
