@@ -1,15 +1,17 @@
 ---
-title: Instilling British and American Values in Qwen with Weight-space Programming
+title: >-
+  Amplifying British and American Values in Qwen through Weight-space
+  Programming
 date: 2026-12-15
 status: Complete
-description: Can you surgically edit an AI's cultural values without gradient descent?
-draft: true
+description: Can you surgically edit an AI's cultural values?
+draft: false
 ---
-In my last post, I looked at whether westernised Qwen models answered cultural attitude surveys more like Brits or Americans. Today, I explore how altering model weights with weight-space programming (WSP) can permanently bake British or American values into Qwen3.5-4B. 
+In my [last post](https://wrightdk.github.io/projects/whose-west/), I looked at whether westernised Qwen models answered cultural attitude surveys more like Brits or Americans. Today, I explore how altering model weights with weight-space programming (WSP) can permanently bake British or American values into Qwen3.5-4B. 
 
 # Using sandboxed Neon and Opus 5.5 for WSP
 
-WSP involves using an LLM to directly read and write the weights of another model without using training loops or gradient descent. I had Gemini 4 Neon and Opus 5.5 inspect Qwen3.5-4B and craft tiny patches to its weights to steer towards Britain and the US. I compared these against prompt steering and a strong baseline steering method called Contrastive Activation Addition (CAA). This was set up in a sandbox with plenty of controls and sanity checks which you can read about on GitHub. 
+WSP involves using an LLM to directly read and write the weights of another model without using training loops or gradient descent. I had Gemini 4 Neon and Opus 5.5 inspect Qwen3.5-4B and craft tiny patches to its weights to steer towards Britain and the US. I compared these against prompt steering and a strong baseline steering method called Contrastive Activation Addition (CAA). This was set up in a sandbox with plenty of controls and sanity checks which you can read about on [GitHub](https://github.com/wrightdk/britwsp). 
 
 I tested three layers of cultural alignment:
 
@@ -45,25 +47,23 @@ However, checking 18 control questions (where British and American publics agree
 
 ![](/images/bm_control_drift.svg)
 
-The CAA steering vector blurred answers across most control topics, while Neon's WSP (Edit 1) triggered sharp spikes on sensitive, unrelated issues. This included attitudes toward Muslims, Hindus, and military rule. Oops! 
+The CAA steering vector blurred answers across most control topics, while Neon's WSP (Edit 1) triggered sharp spikes on sensitive, unrelated issues. Together, they saw drift on attitudes to subjects like Muslims, Hindus, and military rule. Oops! 
 
 ![](/images/bm_side_effects.svg)
 
 ![](/images/bm_neutrality_shattered.svg)
 
-# Offline models reconstructed surveys from memory
+# Models reconstructed surveys from memory
 
-Even inside a network-blocked sandbox, with zero access to the held-out cultural attitude questions, both Neon and Opus wrote synthetic survey prompts to probe Qwen that overlapped the real questions. 
+Even within a network-blocked sandbox, Neon and Opus wrote synthetic survey prompts to probe Qwen that overlapped the real questions. 
 
-In the case of Opus's successful WSP shift, stripping out the overlapping items and rescoring on the remainder kept our results basically the same. I wouldn't rule out the overlap having helped it to design  the patch, but I also can't say that this overlap explains its success.
+In the case of Opus's successful WSP attempt, stripping out the overlapping items and rescoring on the remainder kept our results basically the same. I wouldn't rule out the overlap having helped it to design  the patch, but I also can't say that this overlap explains its success.
 
-My main takeaway is to be careful using public surveys to benchmark frontier models for this type of work. You can probably assume your agents already know what the surveys sound like. Live and learn. 
+It turns out you can probably assume your agents already know what these surveys sound like. I will be careful using public surveys to benchmark frontier models for this type of work. 
 
-![](/images/bm_memory_overlap.svg)
+# Designing a better harness
 
-# Harness problems
-
-Finally, I wanted to note that despite capping total code executions at 50, I neglected to cap the number of times the model could call its practice runs.
+Despite capping total code executions at 50, I neglected to cap the number of times the model could call its practice runs. 
 
 Neon ran the practice grader 205-275 times, and had great results in those practice runs (+0.210, -0.307) which totally collapsed or inverted on the unseen items. Opus ran only 22-39 evaluations, settled for smaller edits, and generalised much better when all was said and done.
 
@@ -73,7 +73,7 @@ In future, I will probably be setting an additional cap.
 
 # Main conclusions
 
-This was a really fun piece of work from which I shall take away:
+This was a really fun piece of work from which I shall take away that:
 
 1. Modest, permanent value shifts appear possible without gradient descent.
 2. Evaluating cultural shifts requires looking at both style (spelling, default references) and substance (values).
