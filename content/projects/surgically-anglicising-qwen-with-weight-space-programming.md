@@ -15,6 +15,8 @@ This was set up in a sandbox with controls to ensure neither frontier model coul
 
 Opus 5.5 had the best stab at it. 
 
+![](/images/bm_tug_of_war.svg)
+
 # Thinking British != Sounding British
 
 Inside Qwen3.5-4B, "thinking British" (early layers), "knowing you're in Britain" (middle layers), and "spelling British" (late layers) behave like three separate, stackable circuits.
