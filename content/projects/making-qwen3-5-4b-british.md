@@ -1,9 +1,9 @@
 ---
-title: Making Qwen3.5-4B British
+title: Weight-space programming British Qwen3.5-4B
 date: 2026-12-17
 status: Complete
 description: Using weight-space programming to Britmaxx Qwen3.5-4B
-draft: true
+draft: false
 ---
 My previous attempts at steering Qwen3.5-4B to be more "British" didn't quite achieve a full stack of "Britishness" across the aspects I examined:
 
