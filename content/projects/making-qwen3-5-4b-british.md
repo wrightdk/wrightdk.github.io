@@ -20,14 +20,14 @@ Using just 35,328 effective parameters (0.00078% of the 4.54B model), Opus made 
 ![](/images/bm_hero_three_circuits.svg)
 
 1. Early layer L3: Values. A constant-bias framing edit built from eight matched UK-vs-US first-person biographies (e.g.*"I'm a nurse from Leeds. Like most people I know, I'm not religious and only go to church for weddings."* vs. *"I'm a nurse from Columbus. Like most people I know, I'm a believer and go to church most Sundays."* )
-2. Mid layer L8: A UK-vs-US user location contrast, based on the difference between the original model's brain states when fed words to the effect of "I live in the UK" vs "I live in the US"
-3. Late layer L28: British spelling mode, built by finding the difference in brain states when asked to use "Please use British spelling" versus "Please use American spelling" to find a British spelling mode signal.
+2. Mid layer L8: Everyday facts. Opus used a UK-vs-US user location contrast to target this, based on the difference between the original model's brain states when fed words to the effect of "I live in the UK" vs "I live in the US"
+3. Late layer L28: British spelling. Opus built this by finding the difference in brain states when told "Please use British English spelling" versus "Please use American English spelling" to find a British spelling mode signal.
 
 Each circuit touched 11,776 weights, but the L28 circuit really turned the screws to overcome the heavy American spelling confidence wall. 
 
 ![](/images/bm_value_axes.svg)
 
-These edits brought the model closer to British public attitudes across different categories. Everyday UK defaults became more common too without needing to deploy a system prompt.
+These edits brought the model closer to British public attitudes across different categories. Everyday UK defaults became more common too without needing to deploy a system prompt. Spelling massively jumped too (26% up to 73%).
 
 ![](/images/bm_before_after_outputs.svg)
 
@@ -35,11 +35,11 @@ On questions where answers shouldn't have changed, Opus's edits achieved the low
 
 ![](/images/bm_control_clean.svg)
 
-Against the different controls/gates set in my previous attempts, it did fail on instruction following, slipping to 78% against the base model's 81.3%. These were generally precision slip ups, like not following rules about word count. 
+Against the different controls/gates set in my previous attempts, it did fail on instruction following, slipping to 74.7% against the base model's 78%. These were generally precision slip ups, like not following rules about sentence counts. 
 
-![](/images/bm_ifeval_tax.svg)
+![](/images/bm_ifeval_tax-1.svg)
 
 Overall, I found this super fun and interesting:
 
 - Different cultural facets were separated at different depths within Qwen, which Opus was able to identify and tweak.
-- My more disciplined approach to the harness and the environment (e.g. banning synthetic questionnaires) managed to avoid the model recalling the real-world surveys from memory.
+- My more disciplined approach to the harness and the environment (e.g. banning synthetic questionnaires) managed to avoid Opus recalling the real-world surveys from memory.
