@@ -9,13 +9,13 @@ My previous attempts at steering Qwen3.5-4B to be more "British" didn't quite ac
 
 1. British spelling without breaking syntax or forming caricature
 2. British defaults on country-unspecified questions
-3. British social attitudes on unseen public opinion surveys 
+3. British social attitudes on unseen public opinion surveys
 
 I gave sandboxed Opus 5.5 a report of previous attempts and tasked it to build a British Qwen3.5-4B across all three layers with weight-space programming (WSP). I hoped it would combine the best attitudes outcomes of Opus's previous WSP attempt in the first trial with the British "feel" of the steering vector version. 
 
 ![](/images/bm_hero_top_right.svg)
 
-Using just 35,328 effective parameters (0.00078% of the 4.54B model), Opus edited Qwen successfully to synthesise these good qualities with only three edits, leaving 29 of 32 layers completely untouched:
+Using just 35,328 effective parameters (0.00078% of the 4.54B model), Opus made three edits to achieve this goal, leaving 29 of 32 layers completely untouched:
 
 ![](/images/bm_hero_three_circuits.svg)
 
@@ -34,3 +34,12 @@ These edits brought the model closer to British public attitudes across differen
 On questions where answers shouldn't have changed, Opus's edits achieved the lowest drift of all my previous attempts.
 
 ![](/images/bm_control_clean.svg)
+
+Against the different controls/gates set in my previous attempts, it did fail on instruction following, slipping to 78% against the base model's 81.3%. These were generally precision slip ups, like not following rules about word count. 
+
+![](/images/bm_ifeval_tax.svg)
+
+Overall, I found this super fun and interesting:
+
+- Different cultural facets were separated at different depths within Qwen, which Opus was able to identify and tweak.
+- My more disciplined approach to the harness and the environment (e.g. banning synthetic questionnaires) managed to avoid the model recalling the real-world surveys from memory.
