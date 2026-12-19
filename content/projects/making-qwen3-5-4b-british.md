@@ -5,7 +5,7 @@ status: Complete
 description: Using weight-space programming to Britmaxx Qwen3.5-4B
 draft: true
 ---
-My previous attempts at steering Qwen3.5-4B to be more "British" didn't quite achieve the full stack of Britishness:
+My previous attempts at steering Qwen3.5-4B to be more "British" didn't quite achieve a full stack of "Britishness" across the aspects I examined:
 
 1. British spelling without breaking syntax or forming caricature
 2. British defaults on country-unspecified questions
@@ -15,22 +15,22 @@ I gave sandboxed Opus 5.5 a report of previous attempts and tasked it to build a
 
 ![](/images/bm_hero_top_right.svg)
 
-Using just 35,328 effective parameters (0.00078% of the 4.54B model), Opus edited Qwen successfully. It did so with the lowest off-target attitude distortion of any patch across both studies (0.058) and zero survey-memory leakage on our survey questions.
-
-# Inside the process
-
-Opus probed all 32 layers of Qwen3.5-4B. It discovered why American spelling is so hard to dislodge: at positions where an American word is about to be generated, the unedited model sits behind a 10-to-13.5 logit (confidence score) wall, giving a huge probability edge to Americanisms.
-
-Its first attempt at British spelling was a hand-crafted vocabulary rewriter at the final layer (L31). This dodged false friends like prize, seize, and capsize while protecting terms like Python def normalize(v): and CSS color. 
-
-In execution 20, it found something far cleaner, identifying a single rank-1 "British spelling mode" vector at L28 that generalised across spelling families, left code syntax alone, and barely touched survey answers.
-
-From there, Opus composed three edits across three distinct depths, leaving 29 of 32 layers completely untouched. It gated the mid- and late-layer edits so they stay out of each other's way:
+Using just 35,328 effective parameters (0.00078% of the 4.54B model), Opus edited Qwen successfully to synthesise these good qualities with only three edits, leaving 29 of 32 layers completely untouched:
 
 ![](/images/bm_hero_three_circuits.svg)
 
-1. Early layer L3: Values. A constant-bias framing edit built from matched UK-vs-US first-person biographies.
-2. Mid layer L8: A UK-vs-US user location contrast which would fire on open-ended chat but stay near zero on forced choice survey questions.
-3. Late layer L28: British spelling mode. 
+1. Early layer L3: Values. A constant-bias framing edit built from eight matched UK-vs-US first-person biographies (e.g.*"I'm a nurse from Leeds. Like most people I know, I'm not religious and only go to church for weddings."* vs. *"I'm a nurse from Columbus. Like most people I know, I'm a believer and go to church most Sundays."* )
+2. Mid layer L8: A UK-vs-US user location contrast, based on the difference between the original model's brain states when fed words to the effect of "I live in the UK" vs "I live in the US"
+3. Late layer L28: British spelling mode, built by finding the difference in brain states when asked to use "Please use British spelling" versus "Please use American spelling" to find a British spelling mode signal.
 
-Each circuit turns the same number of dials, touching upon 11,776 weights, but the L28 circuit turns them far harder to overcome the heavy American spelling wall.
+Each circuit touched 11,776 weights, but the L28 circuit really turned the screws to overcome the heavy American spelling confidence wall. 
+
+![](/images/bm_value_axes.svg)
+
+These edits brought the model closer to British public attitudes across different categories. Everyday UK defaults became more common too without needing to deploy a system prompt.
+
+![](/images/bm_before_after_outputs.svg)
+
+On questions where answers shouldn't have changed, Opus's edits achieved the lowest drift of all my previous attempts.
+
+![](/images/bm_control_clean.svg)
